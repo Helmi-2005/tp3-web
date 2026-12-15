@@ -1,0 +1,70 @@
+@baseUrl = https://localhost:7090
+
+### Liste des catégories
+GET {{baseUrl}}/api/categories
+Accept: application/json
+
+### Créer une catégorie  -> 201 Created + en-tête Location
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+
+{
+  "libelle": "Économique",
+  "description": "Citadines compactes et économiques",
+  "imageUrl": "/images/categories/eco.jpg"
+}
+
+### Une catégorie (changez l'id) ; 999 -> 404 Not Found
+GET {{baseUrl}}/api/categories/1
+
+### Modifier une catégorie  -> 204 No Content (l'id du corps doit égaler celui de l'URL)
+PUT {{baseUrl}}/api/categories/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "libelle": "Économique+",
+  "description": "Libellé modifié",
+  "imageUrl": "/images/categories/eco.jpg"
+}
+
+### Supprimer une catégorie  -> 204 No Content
+DELETE {{baseUrl}}/api/categories/1
+
+### Liste des voitures (avec leur objet categoryVoiture)
+GET {{baseUrl}}/api/voitures
+
+### Voitures d'une catégorie
+GET {{baseUrl}}/api/voitures/category/1
+
+### Créer une voiture  -> 201 Created
+POST {{baseUrl}}/api/voitures
+Content-Type: application/json
+
+{
+  "marque": "Renault",
+  "modele": "Clio 5",
+  "matricule": "220-TN-1045",
+  "annee": 2023,
+  "prixJour": 85.00,
+  "estDisponible": true,
+  "categoryVoitureId": 1
+}
+
+### Modifier une voiture  -> 204 No Content
+PUT {{baseUrl}}/api/voitures/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "marque": "Renault",
+  "modele": "Clio 5",
+  "matricule": "220-TN-1045",
+  "annee": 2023,
+  "prixJour": 90.00,
+  "estDisponible": false,
+  "categoryVoitureId": 1
+}
+
+### Supprimer une voiture  -> 204 No Content
+DELETE {{baseUrl}}/api/voitures/1

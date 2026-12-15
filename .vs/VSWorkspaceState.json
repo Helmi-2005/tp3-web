@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\AutoRent-API",
+    "\\AutoRent-API\\AutoRent.Api",
+    "\\AutoRent-API\\AutoRent.Api\\Controllers",
+    "\\AutoRent-API\\AutoRent.Api\\Models"
+  ],
+  "SelectedNode": "\\AutoRent-API\\AutoRent.Api\\Models\\Voiture.cs",
+  "PreviewInSolutionExplorer": false
+}
